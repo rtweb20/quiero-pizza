@@ -1,0 +1,17 @@
+.access-page { min-height: 100vh; background: #f4eedf; }
+.access-shell { min-height: 100vh; padding: 2rem 1.2rem; display: grid; place-items: center; align-content: center; gap: 1.5rem; }
+.access-brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); font: 1.15rem/1 var(--display); letter-spacing: -.05em; text-decoration: none; }
+.access-brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.access-brand span span { color: var(--red); }
+.access-card { width: min(100%, 420px); padding: clamp(1.4rem, 5vw, 2.2rem); border: 1px solid #ded7ca; border-radius: 20px; background: var(--paper); box-shadow: 0 18px 55px rgba(43, 34, 21, .09); }
+.access-card h1 { margin: .25rem 0 .5rem; font: clamp(2.5rem, 10vw, 3.4rem)/1 var(--display); letter-spacing: -.06em; }
+.access-card h1 span { color: var(--red); }
+.access-intro { margin: 0 0 1.5rem; color: #716b62; font-size: .85rem; line-height: 1.5; }
+.access-form { display: grid; gap: .65rem; }
+.access-form label { font-size: .74rem; font-weight: 800; }
+.access-form input { min-height: 52px; padding: .7rem .85rem; border: 1px solid #d6cfc3; border-radius: 12px; background: white; color: var(--ink); font-size: 1rem; }
+.access-form .button { min-height: 50px; margin-top: .35rem; border-radius: 999px; font-size: .85rem; }
+.access-feedback { min-height: 1rem; margin: 0; color: var(--red-dark); font-size: .72rem; }
+.access-session-note { margin: 1rem 0 0; color: #827b70; font-size: .65rem; line-height: 1.45; }
+.access-back { color: #625b51; font-size: .73rem; font-weight: 700; text-decoration: none; }
+.access-back:hover { color: var(--red); }

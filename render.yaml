@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: quiero-pizza
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: quiero-pizza-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: KITCHEN_PASSWORD
+        sync: false
+
+databases:
+  - name: quiero-pizza-db
+    databaseName: quiero_pizza
+    user: quiero_pizza
+    plan: 0.1c-256mb

@@ -1,0 +1,16 @@
+{
+  "name": "quiero-pizza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carta de pedidos y panel de cocina para Quiero Pizza",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "pg": "^8.13.1"
+  }
+}

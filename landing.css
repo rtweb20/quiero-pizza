@@ -1,0 +1,81 @@
+body.landing-page {
+  --surface-warm: #f4eedf;
+  --red: #d92820;
+  --ink: #171513;
+  --cream: #f4eedf;
+  --white: #fffdf7;
+  background: var(--surface-warm);
+  color: var(--ink);
+}
+
+html { scroll-behavior: smooth; }
+.landing-page .skip-link { position: fixed; z-index: 20; top: .75rem; left: .75rem; transform: translateY(-150%); background: var(--white); padding: .8rem 1rem; }
+.landing-page .skip-link:focus { transform: translateY(0); }
+.intro { display: none; }
+.intro { pointer-events: none; }
+html.has-scroll-intro .intro { display: block; position: relative; z-index: 2; height: 190svh; background: transparent; }
+html.has-scroll-intro .landing-page main { position: relative; z-index: 1; margin-top: -100svh; }
+.intro__pin { position: sticky; top: 0; height: 100svh; min-height: 380px; display: grid; place-items: center; overflow: hidden; background: transparent; }
+.intro__pin::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--cream); opacity: var(--intro-cover, 1); will-change: opacity; }
+.intro__logo { position: absolute; top: 50%; left: 50%; z-index: 1; display: block; width: min(21vw, 250px); aspect-ratio: 1; object-fit: cover; transform: translate3d(calc(-50% + var(--logo-x, 0px)), calc(-50% + var(--logo-y, 0px)), 0) scale(var(--logo-scale, 1)); transform-origin: center; opacity: var(--logo-opacity, 1); will-change: transform, opacity; }
+.intro__hint { position: absolute; z-index: 2; bottom: 1.6rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: var(--hint-opacity, 1); }
+.landing-page .site-header { min-height: 82px; padding: .5rem 5vw; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--surface-warm); color: var(--ink); }
+.landing-page .brand { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); text-decoration: none; font: 1.45rem/1 var(--display); letter-spacing: -.06em; }
+.landing-page .brand span { color: var(--red); }
+.landing-page .brand__stamp { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
+.header-link { padding: .7rem 1.15rem; border: 1.5px solid var(--ink); border-radius: 99px; font-size: .82rem; font-weight: 800; text-decoration: none; transition: background-color 160ms ease, color 160ms ease, transform 160ms ease; }
+.header-link:hover { background: var(--ink); color: var(--surface-warm); }
+.header-link:active, .primary-action:active, .contact-button:active, .map-button:active { transform: scale(.97); }
+.welcome { min-height: 420px; padding: clamp(3.5rem, 7vw, 6rem) 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ink); color: var(--white); text-align: center; }
+.welcome__eyebrow, .detail-block__eyebrow { margin: 0 0 .75rem; color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.welcome__eyebrow { color: var(--surface-warm); }
+.welcome h1 { margin: 0; color: var(--surface-warm); font: clamp(3.8rem, 8.6vw, 7.4rem)/.91 var(--display); letter-spacing: -.065em; }
+.welcome__line { margin: 1rem 0 1.25rem; color: var(--white); font-size: 1rem; font-weight: 600; }
+.primary-action, .map-button { position: relative; isolation: isolate; overflow: visible; min-height: 48px; padding: .8rem 1.35rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: var(--red); color: white; font: 500 1rem var(--display); text-decoration: none; transition: transform 160ms ease, background-color 180ms ease, color 180ms ease; }
+.primary-action:hover, .primary-action:focus-visible { background: var(--surface-warm); color: var(--ink); }
+.landing-page .details { padding: 1rem 5vw 2rem; background: var(--surface-warm); text-align: center; }
+.detail-block { padding: 2.3rem 1rem 2.5rem; scroll-margin-top: 1.5rem; }
+.detail-block__eyebrow { margin-bottom: .5rem; color: var(--ink); }
+.detail-block h2 { margin: 0 0 .65rem; font: clamp(1.65rem, 3vw, 2.35rem)/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; }
+.detail-block__value { margin: 0 0 1rem; font: 600 clamp(1.2rem, 2vw, 1.65rem)/1.45 var(--body); }
+.detail-block__value--pending { margin: 0; font-weight: 600; }
+.map-button { min-height: 44px; padding: .65rem 1.1rem; gap: .45rem; }
+.map-button:hover, .map-button:focus-visible { background: var(--ink); color: var(--surface-warm); }
+.map-button:disabled, .contact-button:disabled { opacity: 1; cursor: not-allowed; }
+.detail-divider { width: 100%; max-width: 1050px; height: 1.5px; margin: 0 auto; background: var(--red); }
+.detail-divider--last { margin-top: .1rem; }
+.contact-block { padding: 2rem 1rem 1.5rem; scroll-margin-top: 1.5rem; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; }
+.contact-button { position: relative; isolation: isolate; overflow: visible; min-height: 54px; min-width: min(230px, 100%); padding: .6rem 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--ink); color: white; font: 600 .95rem var(--body); transition: transform 160ms ease, background-color 180ms ease, color 180ms ease; }
+.contact-button--instagram { background: var(--surface-warm); color: var(--ink); }
+.contact-button--whatsapp:hover, .contact-button--whatsapp:focus-visible { background: #4e6b38; color: white; }
+.contact-button--instagram:hover, .contact-button--instagram:focus-visible { background: var(--red); color: white; }
+.app-icon { width: 22px; height: 22px; flex: 0 0 auto; }
+.landing-page .site-footer { min-height: 66px; padding: 1rem 5vw; display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: var(--red); color: white; font-size: .74rem; font-weight: 600; }
+.landing-page .site-footer a { text-decoration: none; font-family: var(--display); }
+.landing-page .site-footer span { margin: 0; }
+.landing-page .site-footer__kitchen { padding: .6rem .9rem; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; font: 700 .7rem/1 var(--body); transition: background-color 150ms ease, color 150ms ease; }
+.landing-page .site-footer__kitchen:hover { background: white; color: var(--red); }
+.landing-page .site-footer__kitchen:active { transform: scale(.97); }
+@media (max-width: 600px) {
+  html.has-scroll-intro .intro { height: 165svh; }
+  .intro__pin { min-height: 320px; }
+  .intro__logo { width: min(38vw, 180px); }
+  .landing-page .brand { gap: .15rem; font-size: 1.2rem; }
+  .landing-page .brand__stamp { width: 38px; height: 38px; }
+  .landing-page .site-header { min-height: 68px; padding-right: 5vw; padding-left: 5vw; }
+  .header-link { padding: .62rem .9rem; font-size: .73rem; }
+  .welcome { min-height: 360px; padding: 3.25rem 1rem 3.6rem; }
+  .welcome h1 { font-size: clamp(3.3rem, 14vw, 5.8rem); }
+  .welcome__line { margin-top: .8rem; font-size: .94rem; }
+  .landing-page .details { padding: .35rem 6vw 1.4rem; }
+  .detail-block { padding: 1.9rem .4rem 2rem; }
+  .detail-block__value { font-size: 1.15rem; }
+  .contact-block { padding: 1.6rem .25rem 1.15rem; }
+  .contact-actions { gap: .65rem; }
+  .contact-button { width: 100%; max-width: 310px; }
+  .landing-page .site-footer { min-height: 75px; flex-wrap: wrap; justify-content: center; column-gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page, .landing-page *, .landing-page *::before, .landing-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171513" />
+    <meta name="description" content="Pedidos y caja diaria de Quiero Pizza." />
+    <title>Operaciones — Quiero Pizza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Paytone+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="cocina.js" defer></script>
+  </head>
+  <body class="kitchen-page">
+    <aside class="ops-sidebar" aria-label="Navegación de operaciones">
+      <a class="brand ops-sidebar__brand" href="index.html" aria-label="Quiero Pizza, Landing"><img src="assets/quiero-pizza-logo.jpg" alt="" /><span>quiero<span class="brand__accent">pizza</span></span></a>
+      <p class="ops-sidebar__eyebrow">OPERACIONES</p>
+      <nav class="ops-nav" aria-label="Secciones de trabajo">
+        <button class="ops-nav__item is-active" type="button" data-panel-target="pedidos" aria-pressed="true"><span class="ops-nav__icon" aria-hidden="true">▦</span><span class="ops-nav__label">Pedidos</span><span class="ops-nav__badge" id="nav-order-count">0</span></button>
+        <button class="ops-nav__item" type="button" data-panel-target="caja" aria-pressed="false"><span class="ops-nav__icon" aria-hidden="true">▣</span><span class="ops-nav__label">Caja</span></button>
+        <button class="ops-nav__item" type="button" data-panel-target="ganancias" aria-pressed="false"><span class="ops-nav__icon" aria-hidden="true">◔</span><span class="ops-nav__label">Ganancias</span></button>
+      </nav>
+      <div class="ops-sidebar__bottom"><span class="ops-sidebar__mode"><i></i> En línea</span><a href="carta.html" aria-label="Abrir la carta">Ver carta <span aria-hidden="true">↗</span></a><button id="logout-button" class="ops-logout" type="button">Cerrar sesión</button></div>
+    </aside>
+
+    <div class="ops-app">
+      <header class="topbar topbar--kitchen">
+        <div class="ops-topbar__title"><span class="kitchen-live"><i></i> Quiero Pizza</span><span class="ops-topbar__slash">/</span><span id="current-section-label">Pedidos</span></div>
+        <a class="ops-topbar__link" href="carta.html">Abrir carta <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main class="kitchen-main">
+        <section class="ops-view" id="orders-view" data-view="pedidos" aria-labelledby="orders-title">
+          <div class="kitchen-heading"><div><p class="eyebrow">Panel de pedidos</p><h1 id="orders-title">La cocina<span class="red-dot">.</span></h1><p>Los pedidos nuevos aparecen primero. Cambiá su estado a medida que avanzan.</p></div><button class="button button--outline" id="refresh-orders" type="button"><span aria-hidden="true">↻</span> Actualizar</button></div>
+          <div class="orders-section-heading"><div><p class="eyebrow eyebrow--dark">01 · Seguimiento</p><h2>El turno de hoy</h2></div><span id="orders-active-count">0 pedidos activos</span></div>
+          <div class="kitchen-stats" aria-label="Resumen de pedidos"><div class="kitchen-stat--new"><strong id="stat-new">0</strong><span>Nuevos</span></div><div class="kitchen-stat--preparing"><strong id="stat-preparing">0</strong><span>En preparación</span></div><div class="kitchen-stat--ready"><strong id="stat-ready">0</strong><span>Listos</span></div></div>
+          <div class="orders-section-heading orders-section-heading--list"><div><p class="eyebrow eyebrow--dark">02 · Bandeja</p><h2>Pedidos en curso</h2></div></div>
+          <div class="kitchen-toolbar">
+            <div class="kitchen-tabs" role="group" aria-label="Filtrar pedidos por estado">
+              <button class="kitchen-tab is-active" type="button" data-status="todos" aria-label="Mostrar todos los pedidos" aria-pressed="true">Todos <span id="side-count-all">0</span></button>
+              <button class="kitchen-tab" type="button" data-status="nuevo" aria-label="Mostrar pedidos nuevos" aria-pressed="false">Nuevos <span id="side-count-new">0</span></button>
+              <button class="kitchen-tab" type="button" data-status="preparando" aria-label="Mostrar pedidos en preparación" aria-pressed="false">En preparación <span id="side-count-preparing">0</span></button>
+              <button class="kitchen-tab" type="button" data-status="listo" aria-label="Mostrar pedidos listos" aria-pressed="false">Listos <span id="side-count-ready">0</span></button>
+            </div>
+            <span id="orders-updated" class="updated-at">Esperando pedidos</span>
+          </div>
+          <section class="orders-grid" id="orders-grid" aria-live="polite" aria-label="Pedidos recibidos"></section>
+          <p class="kitchen-demo-note"><strong>Pedidos en línea:</strong> los pedidos confirmados en la carta se guardan y aparecen acá automáticamente.</p>
+        </section>
+
+        <section class="ops-view cash-view" id="cash-view" data-view="caja" aria-labelledby="cash-title" hidden>
+          <div class="cash-heading"><div><p class="eyebrow">Control diario</p><h1 id="cash-title">Caja<span class="red-dot">.</span></h1><p id="cash-date">Movimientos de hoy</p></div><span id="cash-status" class="cash-status cash-status--closed">Cerrada</span></div>
+          <div class="cash-order-banner" id="cash-order-banner" hidden></div>
+
+          <section class="cash-open-card" id="cash-open-card" aria-labelledby="cash-open-title">
+            <div><p class="eyebrow eyebrow--dark">01 · Apertura</p><h2 id="cash-open-title">Abrí la caja</h2><p>Ingresá el efectivo que queda como fondo inicial para empezar a registrar los movimientos.</p></div>
+            <form class="cash-inline-form" id="cash-open-form"><label for="opening-amount">Fondo inicial</label><div class="cash-input-row"><span>$</span><input id="opening-amount" name="openingAmount" type="number" min="0" step="1" placeholder="0" required /></div><button class="button button--red" type="submit">Abrir caja</button></form>
+          </section>
+
+          <section class="cash-pending" aria-labelledby="cash-pending-title"><div class="cash-pending__heading"><div><p class="eyebrow eyebrow--dark">Pedidos del día</p><h2 id="cash-pending-title">Pendientes de cobro</h2></div><span id="cash-pending-count">0 pendientes</span></div><div id="cash-pending-orders" class="cash-pending__list"></div></section>
+
+          <div class="cash-workspace" id="cash-workspace" hidden>
+            <section class="cash-balance" aria-label="Resumen de caja">
+              <div class="cash-section-heading"><div><p class="eyebrow eyebrow--dark">02 · Resumen diario</p><h2>Así va tu caja</h2></div><span>Se actualiza con cada movimiento</span></div>
+              <div class="cash-summary">
+                <article><span>Fondo inicial</span><strong id="cash-opening-value">$ 0</strong></article>
+                <article><span>Ventas en efectivo</span><strong id="cash-sales-value">$ 0</strong></article>
+                <article><span>Transferencias</span><strong id="cash-transfers-value">$ 0</strong></article>
+                <article><span>Gastos / retiros</span><strong id="cash-expenses-value">$ 0</strong></article>
+                <article class="cash-summary__total"><span>Efectivo esperado</span><strong id="cash-expected-value">$ 0</strong></article>
+              </div>
+            </section>
+
+            <div class="cash-action-grid">
+              <section class="cash-card" aria-labelledby="cash-sale-title">
+                <p class="eyebrow eyebrow--dark">03 · Registrar cobro</p><h2 id="cash-sale-title">Cobro del pedido</h2>
+                <form id="cash-sale-form" class="cash-form">
+                  <label for="sale-reference">Pedido o cliente <span>(opcional)</span></label><input id="sale-reference" name="reference" maxlength="60" placeholder="Ej. Pedido QP-123456" />
+                  <label for="payment-method">Medio de pago</label><select id="payment-method" name="paymentMethod"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>
+                  <div class="cash-form__amounts"><div><label for="sale-total">Total a cobrar</label><div class="cash-input-row"><span>$</span><input id="sale-total" name="saleTotal" type="number" min="1" step="1" placeholder="0" required /></div></div><div id="cash-received-field"><label for="cash-received">Efectivo recibido</label><div class="cash-input-row"><span>$</span><input id="cash-received" name="cashReceived" type="number" min="0" step="1" placeholder="0" required /></div></div></div>
+                  <div class="change-result" id="change-result" aria-live="polite"><span id="change-label">Vuelto a entregar</span><strong id="change-value">$ 0</strong></div>
+                  <p class="cash-transfer-info" id="transfer-info" hidden>Confirmá que la transferencia esté acreditada antes de registrarla.</p>
+                  <button class="button button--red" type="submit" id="register-sale">Registrar cobro</button>
+                  <p class="cash-feedback" id="sale-feedback" role="status"></p>
+                </form>
+              </section>
+
+              <section class="cash-card" aria-labelledby="cash-expense-title">
+                <p class="eyebrow eyebrow--dark">04 · Salidas de dinero</p><h2 id="cash-expense-title">Registrar gasto o retiro</h2>
+                <form id="cash-expense-form" class="cash-form">
+                  <label for="expense-concept">Concepto</label><input id="expense-concept" name="concept" maxlength="80" placeholder="Ej. Compra de ingredientes" required />
+                  <label for="expense-amount">Importe</label><div class="cash-input-row"><span>$</span><input id="expense-amount" name="expenseAmount" type="number" min="1" step="1" placeholder="0" required /></div>
+                  <button class="button button--outline" type="submit">Guardar salida</button>
+                  <p class="cash-feedback" id="expense-feedback" role="status"></p>
+                </form>
+              </section>
+            </div>
+
+            <section class="cash-close-card" aria-labelledby="cash-close-title">
+              <div><p class="eyebrow eyebrow--dark">05 · Cierre del día</p><h2 id="cash-close-title">Cerrar caja</h2><p>Contá el efectivo del cajón para ver si coincide con el saldo esperado.</p></div>
+              <form id="cash-close-form" class="cash-close-form"><label for="cash-counted">Efectivo contado</label><div class="cash-input-row"><span>$</span><input id="cash-counted" name="cashCounted" type="number" min="0" step="1" placeholder="0" required /></div><div class="cash-difference"><span id="cash-difference-label">Diferencia</span><strong id="cash-difference-value">$ 0</strong></div><button class="button button--outline" type="submit">Cerrar caja del día</button></form>
+            </section>
+          </div>
+
+          <section class="cash-closed-card" id="cash-closed-card" hidden></section>
+          <section class="cash-close-history" id="cash-close-history" aria-labelledby="cash-close-history-title" hidden><h2 id="cash-close-history-title">Cierres anteriores</h2><div id="cash-close-history-list" class="cash-close-history__list"></div></section>
+          <section class="cash-history" id="cash-history" aria-labelledby="cash-history-title"><div class="cash-history__heading"><div><p class="eyebrow eyebrow--dark">06 · Actividad</p><h2 id="cash-history-title">Movimientos del día</h2></div><span id="cash-movement-count">0 movimientos</span></div><div id="cash-transactions" class="cash-transactions"></div></section>
+          <p class="kitchen-demo-note"><strong>Caja diaria:</strong> los movimientos y cierres se guardan en la base del local.</p>
+        </section>
+
+        <section class="ops-view profit-view" id="profit-view" data-view="ganancias" aria-labelledby="profit-title" hidden>
+          <div class="cash-heading"><div><p class="eyebrow">Rendimiento diario</p><h1 id="profit-title">Ganancias<span class="red-dot">.</span></h1><p id="profit-date">Resumen de hoy</p></div><span class="cash-status cash-status--open">En vivo</span></div>
+          <div class="profit-summary" aria-label="Resumen de ingresos y gastos">
+            <article><span>Ventas cobradas en efectivo</span><strong id="profit-sales">$ 0</strong></article>
+            <article><span>Gastos y retiros registrados</span><strong id="profit-expenses">$ 0</strong></article>
+            <article class="profit-summary__result"><span>Resultado parcial</span><strong id="profit-result">$ 0</strong></article>
+          </div>
+          <section class="profit-chart-card" aria-labelledby="profit-chart-title">
+            <div class="profit-chart-card__heading"><div><p class="eyebrow eyebrow--dark">01 · Productos vendidos</p><h2 id="profit-chart-title">¿Qué sale más?</h2><p>Unidades de pedidos cobrados hoy</p></div><span id="profit-units-count">0 unidades</span></div>
+            <div class="profit-chart-layout"><div class="profit-pie-wrap"><div class="profit-pie" id="profit-pie" role="img" aria-label="Todavía no hay productos vendidos registrados"></div><span class="profit-pie__empty" id="profit-pie-empty">Sin ventas<br />todavía</span></div><div class="profit-legend" id="profit-legend"></div></div>
+          </section>
+          <section class="profit-ranking-card" aria-labelledby="profit-ranking-title"><div class="profit-chart-card__heading"><div><p class="eyebrow eyebrow--dark">02 · Ranking</p><h2 id="profit-ranking-title">Los más vendidos</h2></div><span>Por unidades</span></div><div class="profit-ranking" id="profit-ranking"></div></section>
+          <p class="profit-caveat"><strong>Resultado parcial:</strong> ventas cobradas menos gastos registrados. Aún no descuenta el costo de ingredientes, packaging ni otros costos de cada producto, así que no representa la ganancia neta.</p>
+          <p class="kitchen-demo-note"><strong>Datos del día:</strong> ventas, gastos y productos cobrados se guardan junto con los pedidos del local.</p>
+        </section>
+      </main>
+
+      <footer class="footer footer--kitchen"><a href="carta.html">← Volver a la carta</a><span>Quiero Pizza · Operaciones</span></footer>
+    </div>
+    <div class="toast" id="kitchen-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
