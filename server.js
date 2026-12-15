@@ -9,7 +9,11 @@ const { Pool } = require("pg");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const databaseUrl = process.env.DATABASE_URL;
+const pool = new Pool({
+  connectionString: databaseUrl,
+  options: "-c search_path=quiero_pizza,public"
+});
 const publicDir = __dirname;
 const isProduction = process.env.NODE_ENV === "production";
 const sessionSecret = process.env.SESSION_SECRET;
@@ -206,6 +210,13 @@ function formatCash(row, rows) {
 }
 
 async function start() {
+  const bootstrapPool = new Pool({ connectionString: databaseUrl });
+  try {
+    await bootstrapPool.query("CREATE SCHEMA IF NOT EXISTS quiero_pizza");
+  } finally {
+    await bootstrapPool.end();
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS orders (
       id TEXT PRIMARY KEY, name TEXT NOT NULL, fulfillment TEXT NOT NULL, address TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '',
