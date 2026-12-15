@@ -2,7 +2,7 @@ services:
   - type: web
     name: quiero-pizza
     runtime: node
-    plan: 0.5c-512mb
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
@@ -22,4 +22,4 @@ databases:
   - name: quiero-pizza-db
     databaseName: quiero_pizza
     user: quiero_pizza
-    plan: 0.1c-256mb
+    plan: free
