@@ -3,78 +3,84 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#171513" />
-    <meta name="description" content="Quiero Pizza: carta, ubicación y horarios." />
-    <title>Quiero Pizza — Una buena idea</title>
+    <meta name="theme-color" content="#f7f0dd" />
+    <meta name="description" content="Quiero Pizza: pizzas y empanadas en Perito Moreno 268, Godoy Cruz. Contactanos por WhatsApp." />
+    <title>Quiero Pizza — Godoy Cruz, Mendoza</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Paytone+One&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Roboto+Slab:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="landing.css" />
     <script src="landing.js" defer></script>
   </head>
   <body class="landing-page">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <section class="intro" aria-label="Presentación de Quiero Pizza">
-      <div class="intro__pin">
-        <img class="intro__logo" src="assets/quiero-pizza-logo.jpg" alt="" aria-hidden="true" />
-        <span class="intro__hint" aria-hidden="true">Deslizá para entrar</span>
-      </div>
-    </section>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Quiero Pizza, inicio">
+        <img class="brand__stamp" src="assets/quiero-pizza-logo.jpg" alt="Logo Quiero Pizza" />
+        <span class="brand__name">Quiero<br /><b>Pizza</b></span>
+      </a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#ubicacion">Dónde estamos</a>
+        <a class="header-nav__order" href="https://wa.me/5492617726864" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
     <main id="contenido">
-      <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="Quiero Pizza, inicio"><img class="brand__stamp" src="assets/quiero-pizza-logo.jpg" alt="" />quiero<span>pizza</span></a>
-        <a class="header-link" href="#ubicacion">Cómo llegar</a>
-      </header>
-
-      <section class="welcome" id="inicio">
-        <p class="welcome__eyebrow">Quiero Pizza</p>
-        <h1>Una buena<br />idea.</h1>
-        <p class="welcome__line">Pizza rica, sin vueltas.</p>
-        <a class="primary-action" href="carta.html">Ver la carta</a>
-      </section>
-
-      <section class="details" aria-label="Información del local">
-        <div class="detail-block" id="ubicacion">
-          <h2>Estamos en</h2>
-          <p class="detail-block__value">Dirección del local</p>
-          <button class="map-button" type="button" disabled aria-label="Abrir mapa, enlace pendiente">
-            <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Abrir mapa
-          </button>
-        </div>
-
-        <div class="detail-divider" aria-hidden="true"></div>
-
-        <div class="detail-block" id="horarios">
-          <h2>Horarios</h2>
-          <p class="detail-block__value detail-block__value--pending">Próximamente</p>
-        </div>
-
-        <div class="detail-divider detail-divider--last" aria-hidden="true"></div>
-
-        <div class="contact-block" id="contacto">
-          <div class="contact-actions">
-            <button class="contact-button contact-button--whatsapp" type="button" disabled aria-label="WhatsApp, enlace pendiente">
-              <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.1c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .6-1.3-.2-2.7-.9-4.1-2.2-1.5-1.4-2.4-3-2.5-4.1-.1-.8.4-1.5.8-1.9Z" fill="currentColor"/></svg>
-              WhatsApp
-            </button>
-            <button class="contact-button contact-button--instagram" type="button" disabled aria-label="Instagram, enlace pendiente">
-              <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.2" fill="currentColor"/></svg>
-              Instagram
-            </button>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✳</span> Pizzería · Godoy Cruz</p>
+          <h1 id="hero-title">Una buena<br />pizza <em>lo cambia todo.</em></h1>
+          <p class="hero__intro">Pizzas y empanadas en Godoy Cruz. Escribinos por WhatsApp o vení a visitarnos.</p>
+          <div class="hero__actions">
+            <a class="button button--red" href="https://wa.me/5492617726864" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.1c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .6-1.3-.2-2.7-.9-4.1-2.2-1.5-1.4-2.4-3-2.5-4.1-.1-.8.4-1.5.8-1.9Z" fill="currentColor"/></svg>
+              Contactanos por WhatsApp
+            </a>
+            <span class="fudo-note" aria-label="Carta en Fudo próximamente">Carta y pedidos por Fudo <span aria-hidden="true">·</span> Próximamente</span>
           </div>
+          <div class="hero__meta"><span class="meta-mark" aria-hidden="true"></span><span>Perito Moreno 268<br /><b>Godoy Cruz, Mendoza</b></span></div>
+        </div>
+
+        <div class="hero__art reveal" data-reveal-delay="130">
+          <div class="hero__checker hero__checker--top" aria-hidden="true"></div>
+          <div class="logo-frame"><img src="assets/quiero-pizza-logo.jpg" alt="Quiero Pizza, pizza y empanadas" /></div>
+          <p class="hero__seal"><span>Hecho con</span><b>mucho amor</b><span aria-hidden="true">✳</span></p>
+          <div class="hero__checker hero__checker--bottom" aria-hidden="true"></div>
+        </div>
+        <span class="hero__side-note" aria-hidden="true">BUENO, RICO Y CERCA</span>
+      </section>
+
+      <div class="marquee" aria-label="Pizzas, empanadas y buenos momentos">
+        <div class="marquee__track" aria-hidden="true"><span>Pizza hecha para compartir</span><i>✳</i><span>Empanadas recién salidas</span><i>✳</i><span>Godoy Cruz, Mendoza</span><i>✳</i><span>Pizza hecha para compartir</span><i>✳</i><span>Empanadas recién salidas</span><i>✳</i></div>
+      </div>
+
+      <section class="location" id="ubicacion" aria-labelledby="location-title">
+        <div class="location__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✳</span> Vení a visitarnos</p>
+          <h2 id="location-title">Nos encontrás<br /><em>acá cerquita.</em></h2>
+          <address>Perito Moreno 268<br />Godoy Cruz, Mendoza</address>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Perito+Moreno+268%2C+Godoy+Cruz%2C+Mendoza%2C+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
+          <a class="location__phone" href="https://wa.me/5492617726864" target="_blank" rel="noopener">WhatsApp: <b>261 772-6864</b></a>
+        </div>
+        <div class="map-card reveal" data-reveal-delay="120">
+          <iframe title="Mapa de Quiero Pizza en Perito Moreno 268, Godoy Cruz" src="https://maps.google.com/maps?q=Perito%20Moreno%20268%2C%20Godoy%20Cruz%2C%20Mendoza%2C%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-card__caption"><span class="map-card__pin" aria-hidden="true">✳</span><span><b>Quiero Pizza</b><small>Perito Moreno 268 · Godoy Cruz</small></span><a href="https://www.google.com/maps/search/?api=1&query=Perito+Moreno+268%2C+Godoy+Cruz%2C+Mendoza%2C+Argentina" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">↗</a></div>
         </div>
       </section>
 
-      <footer class="site-footer">
-        <a href="#inicio">Quiero Pizza</a>
-        <span>Una buena idea.</span>
-        <a class="site-footer__kitchen" href="/acceso.html">Cocina <span aria-hidden="true">↗</span></a>
-        <span>© 2026 Quiero Pizza</span>
-      </footer>
+      <section class="closing-cta reveal" aria-label="Contacto por WhatsApp">
+        <span class="closing-cta__star" aria-hidden="true">✳</span>
+        <p>¿Tenés una consulta?</p>
+        <a class="button button--cream" href="https://wa.me/5492617726864" target="_blank" rel="noopener">Escribinos por WhatsApp <span aria-hidden="true">↗</span></a>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#inicio">Quiero <b>Pizza</b></a>
+      <span>Perito Moreno 268 · Godoy Cruz, Mendoza</span>
+      <span>© <span id="year">2026</span> Quiero Pizza</span>
+    </footer>
   </body>
 </html>
