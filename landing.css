@@ -21,6 +21,38 @@ html { scroll-behavior: smooth; }
 .landing-page .skip-link { position: fixed; z-index: 20; top: .75rem; left: .75rem; transform: translateY(-150%); padding: .8rem 1rem; background: white; color: var(--ink); }
 .landing-page .skip-link:focus { transform: translateY(0); }
 
+.pizza-intro { display: none; }
+html.has-pizza-intro, html.has-pizza-intro body { overflow: hidden; }
+html.has-pizza-intro .pizza-intro { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: var(--paper); }
+.pizza-intro::before, .pizza-intro::after { position: absolute; width: min(72vw, 660px); aspect-ratio: 1; border: 1px solid rgba(33,74,50,.12); border-radius: 50%; content: ""; pointer-events: none; }
+.pizza-intro::after { width: min(54vw, 490px); border-color: rgba(181,31,33,.12); }
+.pizza-intro__scene { position: relative; z-index: 1; width: min(90vw, 470px); display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(16px) scale(.96); }
+html.has-pizza-intro .pizza-intro__scene { animation: intro-arrive 520ms cubic-bezier(.2,.7,.25,1) 80ms forwards; }
+.pizza-intro__eyebrow { margin-bottom: 1.1rem; color: var(--red); font: 700 .68rem var(--display); letter-spacing: .17em; text-transform: uppercase; }
+.pizza-intro__pizza { width: min(78vw, 350px); overflow: visible; }
+.pizza-intro__segments { transform-box: fill-box; transform-origin: center; transform: scale(.7) rotate(-12deg); opacity: 0; }
+html.has-pizza-intro .pizza-intro__segments { animation: pizza-arrive 720ms cubic-bezier(.18,.72,.28,1.1) 260ms forwards; }
+.pizza-intro__slice { stroke: #a14327; stroke-width: 3; stroke-linejoin: round; transform-box: view-box; transform-origin: 200px 200px; }
+html.has-pizza-intro .pizza-intro__slice { animation: pizza-separate 500ms cubic-bezier(.2,.7,.25,1) 2700ms both; }
+.pizza-intro__cuts { fill: none; stroke: #fff6dc; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(107,53,22,.65)); }
+.pizza-intro__cuts path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+html.has-pizza-intro .pizza-intro__cuts path { animation: pizza-cut 360ms ease-out forwards; }
+html.has-pizza-intro .pizza-intro__cuts path:nth-child(1) { animation-delay: 1180ms; }
+html.has-pizza-intro .pizza-intro__cuts path:nth-child(2) { animation-delay: 1510ms; }
+html.has-pizza-intro .pizza-intro__cuts path:nth-child(3) { animation-delay: 1840ms; }
+html.has-pizza-intro .pizza-intro__cuts path:nth-child(4) { animation-delay: 2170ms; }
+.pizza-intro__caption { margin: .35rem 0 0; color: var(--green); font: 500 clamp(1.2rem, 4vw, 1.55rem) var(--body); }
+.pizza-intro__caption b { color: var(--red); font-family: var(--display); font-weight: 700; }
+.pizza-intro__skip { position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: clamp(1rem, 4vh, 2.4rem); z-index: 2; padding: .65rem .8rem; border: 1px solid rgba(33,74,50,.4); background: transparent; color: var(--green); font: 600 .69rem var(--body); cursor: pointer; transition: transform 150ms ease, background-color 150ms ease, color 150ms ease; }
+.pizza-intro__skip:hover { background: var(--green); color: var(--paper); }
+.pizza-intro__skip:active { transform: scale(.97); }
+.pizza-intro.is-leaving { animation: intro-leave 720ms cubic-bezier(.7,0,.84,0) forwards; }
+@keyframes intro-arrive { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pizza-arrive { to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes pizza-cut { to { stroke-dashoffset: 0; } }
+@keyframes pizza-separate { to { transform: translate3d(var(--slice-x),var(--slice-y),0); } }
+@keyframes intro-leave { to { opacity: 0; transform: translateY(-100%); } }
+
 .site-header { position: relative; z-index: 3; min-height: 98px; padding: 1rem clamp(1.25rem, 5.5vw, 6rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid rgba(33,74,50,.18); }
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
 .brand__stamp { width: 68px; height: 48px; object-fit: contain; }

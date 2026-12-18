@@ -6,7 +6,7 @@
 - **Paleta:** crema `#f7f0dd`, rojo `#b51f21` y verde `#214a32`, tomados del cartel; papel tostado `#eee2c2` para detalles.
 - **Tipografía:** Roboto Slab para titulares y Lora para lectura, siguiendo el carácter clásico del logotipo.
 - **Variación:** alta; composición editorial con filetes, cuadros de mantel y sello, sin tarjetas repetidas.
-- **Movimiento:** moderado; revelado al entrar en pantalla y marquesina suave. Usa solo transformaciones y opacidad y respeta movimiento reducido.
+- **Movimiento:** la entrada anima una pizza, dibuja cuatro cortes para formar ocho porciones y descubre la landing; después, revelado al entrar en pantalla y marquesina suave. Usa transformaciones, opacidad y trazo; respeta movimiento reducido y ofrece saltar la intro.
 - **Densidad:** baja; marca, contacto, ubicación y mapa para que se entienda rápido en el teléfono.
 
 ## Experiencia
