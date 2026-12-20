@@ -5,116 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f0dd" />
     <meta name="description" content="Quiero Pizza: pizzas y empanadas en Perito Moreno 268, Godoy Cruz. Contactanos por WhatsApp." />
-    <title>Quiero Pizza — Godoy Cruz, Mendoza</title>
+    <title>Quiero Pizza — Una buena idea</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Roboto+Slab:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Roboto+Slab:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="landing.css?v=pizza-photo-1" />
-    <script src="landing.js?v=pizza-photo-1" defer></script>
+    <link rel="stylesheet" href="landing.css?v=classic-logo-1" />
+    <script src="landing.js?v=classic-logo-1" defer></script>
   </head>
   <body class="landing-page">
-    <div class="pizza-intro" role="region" aria-label="Animación de presentación de Quiero Pizza">
-      <div class="pizza-intro__scene">
-        <span class="pizza-intro__eyebrow">Quiero Pizza presenta</span>
-        <svg class="pizza-intro__pizza" viewBox="0 0 400 400" role="img" aria-label="Una pizza se corta en ocho porciones">
-          <defs>
-            <radialGradient id="crust-gradient" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#edc477"/><stop offset=".8" stop-color="#bd7738"/><stop offset="1" stop-color="#975124"/></radialGradient>
-            <pattern id="pizza-photo" width="400" height="400" patternUnits="userSpaceOnUse">
-              <rect width="400" height="400" fill="#e8e3d8"/>
-              <image href="assets/pizza-real.jpg" width="400" height="400" preserveAspectRatio="xMidYMid slice"/>
-            </pattern>
-            <filter id="pizza-shadow" x="-30%" y="-25%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#183c28" flood-opacity=".2"/></filter>
-          </defs>
-          <g class="pizza-intro__segments" filter="url(#pizza-shadow)">
-            <circle cx="200" cy="200" r="164" fill="url(#crust-gradient)" stroke="#854824" stroke-width="3"/>
-            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:-9px" d="M200 200 L200 40 A160 160 0 0 1 313.137 86.863 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:-7px" d="M200 200 L313.137 86.863 A160 160 0 0 1 360 200 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:9px;--slice-y:0px" d="M200 200 L360 200 A160 160 0 0 1 313.137 313.137 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:7px" d="M200 200 L313.137 313.137 A160 160 0 0 1 200 360 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:9px" d="M200 200 L200 360 A160 160 0 0 1 86.863 313.137 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:7px" d="M200 200 L86.863 313.137 A160 160 0 0 1 40 200 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-9px;--slice-y:0px" d="M200 200 L40 200 A160 160 0 0 1 86.863 86.863 Z" fill="url(#pizza-photo)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:-7px" d="M200 200 L86.863 86.863 A160 160 0 0 1 200 40 Z" fill="url(#pizza-photo)"/>
-          </g>
-          <g class="pizza-intro__cuts" aria-hidden="true">
-            <path d="M87 87 L313 313" pathLength="1"/>
-            <path d="M313 87 L87 313" pathLength="1"/>
-            <path d="M40 200 L360 200" pathLength="1"/>
-            <path d="M200 40 L200 360" pathLength="1"/>
-          </g>
-        </svg>
-        <p class="pizza-intro__caption"><span>Cortamos.</span> <b>Compartimos.</b></p>
-      </div>
-      <button class="pizza-intro__skip" type="button" aria-label="Saltar la animación">Saltar intro <span aria-hidden="true">↗</span></button>
-    </div>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="Quiero Pizza, inicio">
-        <img class="brand__stamp" src="assets/quiero-pizza-logo.jpg" alt="Logo Quiero Pizza" />
-        <span class="brand__name">Quiero<br /><b>Pizza</b></span>
-      </a>
-      <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#ubicacion">Dónde estamos</a>
-        <a class="header-nav__order" href="https://wa.me/5492617726864" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+    <section class="intro" aria-label="Presentación de Quiero Pizza">
+      <div class="intro__pin">
+        <img class="intro__logo" src="assets/quiero-pizza-logo.jpg" alt="" aria-hidden="true" />
+        <span class="intro__hint" aria-hidden="true">Deslizá para entrar</span>
+      </div>
+    </section>
 
     <main id="contenido">
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="hero__copy reveal">
-          <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✳</span> Pizzería · Godoy Cruz</p>
-          <h1 id="hero-title">Una buena<br />pizza <em>lo cambia todo.</em></h1>
-          <p class="hero__intro">Pizzas y empanadas en Godoy Cruz. Escribinos por WhatsApp o vení a visitarnos.</p>
-          <div class="hero__actions">
-            <a class="button button--red" href="https://wa.me/5492617726864" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.1c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .6-1.3-.2-2.7-.9-4.1-2.2-1.5-1.4-2.4-3-2.5-4.1-.1-.8.4-1.5.8-1.9Z" fill="currentColor"/></svg>
-              Contactanos por WhatsApp
-            </a>
-            <span class="fudo-note" aria-label="Carta en Fudo próximamente">Carta y pedidos por Fudo <span aria-hidden="true">·</span> Próximamente</span>
-          </div>
-          <div class="hero__meta"><span class="meta-mark" aria-hidden="true"></span><span>Perito Moreno 268<br /><b>Godoy Cruz, Mendoza</b></span></div>
-        </div>
+      <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Quiero Pizza, inicio">
+          <img class="brand__stamp" src="assets/quiero-pizza-logo.jpg" alt="" />
+          <span>quiero<b>pizza</b></span>
+        </a>
+        <a class="header-link" href="#ubicacion">Cómo llegar</a>
+      </header>
 
-        <div class="hero__art reveal" data-reveal-delay="130">
-          <div class="hero__checker hero__checker--top" aria-hidden="true"></div>
-          <figure class="pizza-photo-frame"><img src="assets/pizza-real.jpg" alt="Pizza entera con queso, tomate y albahaca" /><figcaption>Foto: Ege Meşe / Unsplash</figcaption></figure>
-          <p class="hero__seal"><span>Hecho con</span><b>mucho amor</b><span aria-hidden="true">✳</span></p>
-          <div class="hero__checker hero__checker--bottom" aria-hidden="true"></div>
-        </div>
-        <span class="hero__side-note" aria-hidden="true">BUENO, RICO Y CERCA</span>
+      <section class="welcome" id="inicio" aria-labelledby="welcome-title">
+        <p class="welcome__eyebrow">Pizzería · Godoy Cruz</p>
+        <h1 id="welcome-title">Una buena<br />idea.</h1>
+        <p class="welcome__line">Pizza y empanadas, sin vueltas.</p>
+        <a class="primary-action" href="https://wa.me/5492617726864" target="_blank" rel="noopener">Contactanos por WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="fudo-note">Carta online por Fudo <span>·</span> Próximamente</p>
       </section>
 
-      <div class="marquee" aria-label="Pizzas, empanadas y buenos momentos">
-        <div class="marquee__track" aria-hidden="true"><span>Pizza hecha para compartir</span><i>✳</i><span>Empanadas recién salidas</span><i>✳</i><span>Godoy Cruz, Mendoza</span><i>✳</i><span>Pizza hecha para compartir</span><i>✳</i><span>Empanadas recién salidas</span><i>✳</i></div>
-      </div>
-
-      <section class="location" id="ubicacion" aria-labelledby="location-title">
-        <div class="location__copy reveal">
-          <p class="eyebrow"><span class="eyebrow__star" aria-hidden="true">✳</span> Vení a visitarnos</p>
-          <h2 id="location-title">Nos encontrás<br /><em>acá cerquita.</em></h2>
-          <address>Perito Moreno 268<br />Godoy Cruz, Mendoza</address>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Perito+Moreno+268%2C+Godoy+Cruz%2C+Mendoza%2C+Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">↗</span></a>
-          <a class="location__phone" href="https://wa.me/5492617726864" target="_blank" rel="noopener">WhatsApp: <b>261 772-6864</b></a>
+      <section class="details" aria-label="Información del local">
+        <div class="detail-block" id="ubicacion">
+          <p class="detail-block__eyebrow">Quiero Pizza</p>
+          <h2>Estamos en</h2>
+          <address class="detail-block__value">Perito Moreno 268<br />Godoy Cruz, Mendoza</address>
+          <a class="map-button" href="https://www.google.com/maps/search/?api=1&query=Perito+Moreno+268%2C+Godoy+Cruz%2C+Mendoza%2C+Argentina" target="_blank" rel="noopener">Abrir mapa <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="map-card reveal" data-reveal-delay="120">
+
+        <div class="detail-divider" aria-hidden="true"></div>
+
+        <div class="map-panel">
           <iframe title="Mapa de Quiero Pizza en Perito Moreno 268, Godoy Cruz" src="https://maps.google.com/maps?q=Perito%20Moreno%20268%2C%20Godoy%20Cruz%2C%20Mendoza%2C%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <div class="map-card__caption"><span class="map-card__pin" aria-hidden="true">✳</span><span><b>Quiero Pizza</b><small>Perito Moreno 268 · Godoy Cruz</small></span><a href="https://www.google.com/maps/search/?api=1&query=Perito+Moreno+268%2C+Godoy+Cruz%2C+Mendoza%2C+Argentina" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">↗</a></div>
+        </div>
+
+        <div class="detail-divider detail-divider--last" aria-hidden="true"></div>
+
+        <div class="contact-block" id="contacto">
+          <h2>¿Una consulta?</h2>
+          <a class="contact-button contact-button--whatsapp" href="https://wa.me/5492617726864" target="_blank" rel="noopener">
+            <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.1c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .6-1.3-.2-2.7-.9-4.1-2.2-1.5-1.4-2.4-3-2.5-4.1-.1-.8.4-1.5.8-1.9Z" fill="currentColor"/></svg>
+            WhatsApp <span>261 772-6864</span>
+          </a>
         </div>
       </section>
 
-      <section class="closing-cta reveal" aria-label="Contacto por WhatsApp">
-        <span class="closing-cta__star" aria-hidden="true">✳</span>
-        <p>¿Tenés una consulta?</p>
-        <a class="button button--cream" href="https://wa.me/5492617726864" target="_blank" rel="noopener">Escribinos por WhatsApp <span aria-hidden="true">↗</span></a>
-      </section>
+      <footer class="site-footer">
+        <a href="#inicio">Quiero Pizza</a>
+        <span>Pizza y empanadas · Godoy Cruz</span>
+        <span>© <span id="year">2026</span> Quiero Pizza</span>
+      </footer>
     </main>
-
-    <footer class="site-footer">
-      <a class="footer-brand" href="#inicio">Quiero <b>Pizza</b></a>
-      <span>Perito Moreno 268 · Godoy Cruz, Mendoza</span>
-      <span>© <span id="year">2026</span> Quiero Pizza</span>
-    </footer>
   </body>
 </html>
