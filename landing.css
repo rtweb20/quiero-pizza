@@ -86,8 +86,9 @@ html.has-pizza-intro .pizza-intro__cuts path:nth-child(4) { animation-delay: 217
 .meta-mark { width: 27px; height: 1px; background: var(--red); }
 
 .hero__art { position: relative; width: min(100%, 560px); justify-self: center; padding: 1.1rem 1.2rem; }
-.logo-frame { position: relative; z-index: 1; padding: clamp(.6rem, 2vw, 1.4rem); background: #f4ead1; border: 1px solid rgba(33,74,50,.58); outline: 1px solid rgba(181,31,33,.56); outline-offset: 7px; box-shadow: 12px 14px 0 rgba(33,74,50,.09); transform: rotate(1deg); }
-.logo-frame img { width: 100%; display: block; mix-blend-mode: multiply; }
+.pizza-photo-frame { position: relative; z-index: 1; margin: 0; padding: clamp(.6rem, 2vw, 1.4rem); background: #f4ead1; border: 1px solid rgba(33,74,50,.58); outline: 1px solid rgba(181,31,33,.56); outline-offset: 7px; box-shadow: 12px 14px 0 rgba(33,74,50,.09); transform: rotate(1deg); }
+.pizza-photo-frame img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
+.pizza-photo-frame figcaption { margin-top: .5rem; color: #716958; font: 500 .57rem var(--body); text-align: right; }
 .hero__checker { position: absolute; z-index: 2; left: 11%; right: 8%; height: 11px; opacity: .9; background: repeating-conic-gradient(var(--red) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
 .hero__checker--top { top: .2rem; }
 .hero__checker--bottom { bottom: .2rem; }

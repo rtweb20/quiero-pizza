@@ -3,6 +3,7 @@
 ## Identidad visual
 
 - **Logo:** archivo entregado por el cliente, recortado desde el PDF para uso web.
+- **Fotografía:** pizza real de Ege Meşe, descargada de Unsplash; se usa en el hero y como textura de las porciones animadas.
 - **Paleta:** crema `#f7f0dd`, rojo `#b51f21` y verde `#214a32`, tomados del cartel; papel tostado `#eee2c2` para detalles.
 - **Tipografía:** Roboto Slab para titulares y Lora para lectura, siguiendo el carácter clásico del logotipo.
 - **Variación:** alta; composición editorial con filetes, cuadros de mantel y sello, sin tarjetas repetidas.

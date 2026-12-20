@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Roboto+Slab:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="landing.css?v=bc1e453" />
-    <script src="landing.js?v=bc1e453" defer></script>
+    <link rel="stylesheet" href="landing.css?v=pizza-photo-1" />
+    <script src="landing.js?v=pizza-photo-1" defer></script>
   </head>
   <body class="landing-page">
     <div class="pizza-intro" role="region" aria-label="Animación de presentación de Quiero Pizza">
@@ -20,25 +20,22 @@
         <svg class="pizza-intro__pizza" viewBox="0 0 400 400" role="img" aria-label="Una pizza se corta en ocho porciones">
           <defs>
             <radialGradient id="crust-gradient" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#edc477"/><stop offset=".8" stop-color="#bd7738"/><stop offset="1" stop-color="#975124"/></radialGradient>
-            <pattern id="pizza-toppings" width="72" height="72" patternUnits="userSpaceOnUse">
-              <rect width="72" height="72" fill="#efc95f"/>
-              <path d="M4 16c7-7 17-8 22-2-5 9-13 13-22 9zM47 50c7-8 17-9 23-4-5 10-13 14-23 10z" fill="#527341"/>
-              <circle cx="43" cy="16" r="10" fill="#ae2922"/><circle cx="43" cy="16" r="6.5" fill="#ce4930"/>
-              <circle cx="16" cy="52" r="8" fill="#ae2922"/><circle cx="16" cy="52" r="5" fill="#ce4930"/>
-              <circle cx="61" cy="31" r="3" fill="#fff0be" opacity=".8"/>
+            <pattern id="pizza-photo" width="400" height="400" patternUnits="userSpaceOnUse">
+              <rect width="400" height="400" fill="#e8e3d8"/>
+              <image href="assets/pizza-real.jpg" width="400" height="400" preserveAspectRatio="xMidYMid slice"/>
             </pattern>
             <filter id="pizza-shadow" x="-30%" y="-25%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#183c28" flood-opacity=".2"/></filter>
           </defs>
           <g class="pizza-intro__segments" filter="url(#pizza-shadow)">
             <circle cx="200" cy="200" r="164" fill="url(#crust-gradient)" stroke="#854824" stroke-width="3"/>
-            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:-9px" d="M200 200 L200 40 A160 160 0 0 1 313.137 86.863 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:-7px" d="M200 200 L313.137 86.863 A160 160 0 0 1 360 200 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:9px;--slice-y:0px" d="M200 200 L360 200 A160 160 0 0 1 313.137 313.137 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:7px" d="M200 200 L313.137 313.137 A160 160 0 0 1 200 360 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:9px" d="M200 200 L200 360 A160 160 0 0 1 86.863 313.137 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:7px" d="M200 200 L86.863 313.137 A160 160 0 0 1 40 200 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-9px;--slice-y:0px" d="M200 200 L40 200 A160 160 0 0 1 86.863 86.863 Z" fill="url(#pizza-toppings)"/>
-            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:-7px" d="M200 200 L86.863 86.863 A160 160 0 0 1 200 40 Z" fill="url(#pizza-toppings)"/>
+            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:-9px" d="M200 200 L200 40 A160 160 0 0 1 313.137 86.863 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:-7px" d="M200 200 L313.137 86.863 A160 160 0 0 1 360 200 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:9px;--slice-y:0px" d="M200 200 L360 200 A160 160 0 0 1 313.137 313.137 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:7px;--slice-y:7px" d="M200 200 L313.137 313.137 A160 160 0 0 1 200 360 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:0px;--slice-y:9px" d="M200 200 L200 360 A160 160 0 0 1 86.863 313.137 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:7px" d="M200 200 L86.863 313.137 A160 160 0 0 1 40 200 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:-9px;--slice-y:0px" d="M200 200 L40 200 A160 160 0 0 1 86.863 86.863 Z" fill="url(#pizza-photo)"/>
+            <path class="pizza-intro__slice" style="--slice-x:-7px;--slice-y:-7px" d="M200 200 L86.863 86.863 A160 160 0 0 1 200 40 Z" fill="url(#pizza-photo)"/>
           </g>
           <g class="pizza-intro__cuts" aria-hidden="true">
             <path d="M87 87 L313 313" pathLength="1"/>
@@ -82,7 +79,7 @@
 
         <div class="hero__art reveal" data-reveal-delay="130">
           <div class="hero__checker hero__checker--top" aria-hidden="true"></div>
-          <div class="logo-frame"><img src="assets/quiero-pizza-logo.jpg" alt="Quiero Pizza, pizza y empanadas" /></div>
+          <figure class="pizza-photo-frame"><img src="assets/pizza-real.jpg" alt="Pizza entera con queso, tomate y albahaca" /><figcaption>Foto: Ege Meşe / Unsplash</figcaption></figure>
           <p class="hero__seal"><span>Hecho con</span><b>mucho amor</b><span aria-hidden="true">✳</span></p>
           <div class="hero__checker hero__checker--bottom" aria-hidden="true"></div>
         </div>
