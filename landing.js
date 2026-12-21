@@ -25,7 +25,7 @@
   const update = () => {
     const distance = Math.max(1, intro.offsetHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
-    const reveal = smoothstep((progress - 0.48) / 0.52);
+    const reveal = smoothstep((progress - 0.18) / 0.36);
     const logoSplit = smoothstep((progress - 0.18) / 0.3) * logoPieces[0].offsetHeight * 0.9;
     intro.style.setProperty("--logo-split", `${logoSplit.toFixed(1)}px`);
     intro.style.setProperty("--intro-cover", (1 - reveal).toFixed(3));
