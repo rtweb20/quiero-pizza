@@ -23,6 +23,7 @@ html.has-scroll-intro .landing-page main { position: relative; z-index: 1; margi
 .intro__pin { position: sticky; top: 0; height: 100svh; min-height: 380px; display: grid; place-items: center; overflow: hidden; background: transparent; }
 .intro__pin::before { position: absolute; z-index: 0; inset: 0; content: ""; background: var(--surface-warm); opacity: var(--intro-cover, 1); will-change: opacity; }
 .intro__logo { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(50vw, 420px); height: auto; display: block; object-fit: contain; transform: translate(-50%, -50%); opacity: var(--logo-opacity, 1); will-change: opacity; }
+.intro__cheese { position: absolute; z-index: 2; top: -5svh; left: 50%; width: min(160vw, 1800px); height: auto; display: block; pointer-events: none; transform: translate3d(-50%, var(--cheese-y, 0px), 0) scaleY(var(--cheese-stretch, 1)); transform-origin: top center; opacity: var(--cheese-opacity, 1); will-change: transform, opacity; }
 .intro__hint { position: absolute; z-index: 2; bottom: 1.6rem; color: var(--green); font: 700 .69rem var(--display); letter-spacing: .14em; text-transform: uppercase; opacity: var(--hint-opacity, 1); }
 
 .landing-page .site-header { min-height: 88px; padding: .45rem 5vw; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--surface-warm); color: var(--ink); }
@@ -68,6 +69,7 @@ html.has-scroll-intro .landing-page main { position: relative; z-index: 1; margi
   html.has-scroll-intro .intro { height: 165svh; }
   .intro__pin { min-height: 320px; }
   .intro__logo { width: min(78vw, 360px); }
+  .intro__cheese { top: 6svh; width: min(190vw, 1100px); }
   .landing-page .site-header { min-height: 72px; padding-right: 5vw; padding-left: 5vw; }
   .landing-page .brand { gap: .3rem; font-size: .95rem; }
   .landing-page .brand__stamp { width: 68px; height: 46px; }
