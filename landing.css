@@ -24,14 +24,14 @@ html.has-scroll-intro .landing-page main { position: relative; z-index: 1; margi
 .intro__pin::before { position: absolute; z-index: 0; inset: 0; content: ""; background: var(--surface-warm); opacity: var(--intro-cover, 1); will-change: opacity; }
 .pizza-slices { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(78vw, 66svh, 560px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: var(--pizza-opacity, 1); will-change: opacity; }
 .pizza-slice { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; transform: translate3d(var(--slice-x, 0px), var(--slice-y, 0px), 0); will-change: transform; }
-.pizza-slice--1 { clip-path: polygon(50% 50%, 50% 0%, 69.1% 3.8%, 85.4% 14.6%); }
-.pizza-slice--2 { clip-path: polygon(50% 50%, 85.4% 14.6%, 96.2% 30.9%, 100% 50%); }
-.pizza-slice--3 { clip-path: polygon(50% 50%, 100% 50%, 96.2% 69.1%, 85.4% 85.4%); }
-.pizza-slice--4 { clip-path: polygon(50% 50%, 85.4% 85.4%, 69.1% 96.2%, 50% 100%); }
-.pizza-slice--5 { clip-path: polygon(50% 50%, 50% 100%, 30.9% 96.2%, 14.6% 85.4%); }
-.pizza-slice--6 { clip-path: polygon(50% 50%, 14.6% 85.4%, 3.8% 69.1%, 0% 50%); }
-.pizza-slice--7 { clip-path: polygon(50% 50%, 0% 50%, 3.8% 30.9%, 14.6% 14.6%); }
-.pizza-slice--8 { clip-path: polygon(50% 50%, 14.6% 14.6%, 30.9% 3.8%, 50% 0%); }
+.pizza-slice--1 { -webkit-mask: conic-gradient(from 0deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 0deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--2 { -webkit-mask: conic-gradient(from 45deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 45deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--3 { -webkit-mask: conic-gradient(from 90deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 90deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--4 { -webkit-mask: conic-gradient(from 135deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 135deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--5 { -webkit-mask: conic-gradient(from 180deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 180deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--6 { -webkit-mask: conic-gradient(from 225deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 225deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--7 { -webkit-mask: conic-gradient(from 270deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 270deg, #000 0deg 45deg, transparent 45deg 360deg); }
+.pizza-slice--8 { -webkit-mask: conic-gradient(from 315deg, #000 0deg 45deg, transparent 45deg 360deg); mask: conic-gradient(from 315deg, #000 0deg 45deg, transparent 45deg 360deg); }
 .intro__hint { position: absolute; z-index: 2; bottom: 1.6rem; color: var(--green); font: 700 .69rem var(--display); letter-spacing: .14em; text-transform: uppercase; opacity: var(--hint-opacity, 1); }
 
 .landing-page .site-header { min-height: 88px; padding: .45rem 5vw; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--surface-warm); color: var(--ink); }
