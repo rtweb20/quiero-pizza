@@ -30,6 +30,7 @@
     intro.style.setProperty("--cheese-stretch", (1 + melt * 0.42).toFixed(3));
     intro.style.setProperty("--cheese-opacity", (1 - smoothstep((progress - 0.72) / 0.28)).toFixed(3));
     intro.style.setProperty("--intro-cover", (1 - reveal).toFixed(3));
+    intro.style.setProperty("--logo-opacity", (1 - smoothstep((progress - 0.58) / 0.34)).toFixed(3));
     intro.style.setProperty("--hint-opacity", (1 - Math.min(1, progress * 7)).toFixed(3));
     scheduled = false;
   };
