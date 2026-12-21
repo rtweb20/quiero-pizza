@@ -10,8 +10,7 @@ const publicFiles = new Map([
   ["/base.css", ["base.css", "text/css; charset=utf-8"]],
   ["/landing.css", ["landing.css", "text/css; charset=utf-8"]],
   ["/landing.js", ["landing.js", "text/javascript; charset=utf-8"]],
-  ["/assets/quiero-pizza-logo.jpg", ["assets/quiero-pizza-logo.jpg", "image/jpeg"]],
-  ["/assets/pizza-corte-unsplash.jpg", ["assets/pizza-corte-unsplash.jpg", "image/jpeg"]]
+  ["/assets/quiero-pizza-logo.jpg", ["assets/quiero-pizza-logo.jpg", "image/jpeg"]]
 ]);
 
 http.createServer((req, res) => {
